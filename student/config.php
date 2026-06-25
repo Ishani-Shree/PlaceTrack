@@ -3,7 +3,7 @@
 $dbHost = 'localhost';
 $dbName = 'demo';
 $dbUser = 'root';
-$dbPasw = 'root';
+$dbPasw = '';
 try {
     $dbConn = new PDO("mysql:host={$dbHost};dbname={$dbName}", $dbUser, $dbPasw);
     $dbConn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

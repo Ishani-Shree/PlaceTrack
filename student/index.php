@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['id'], $_SESSION['user_role_id'])) {
-    header('location:admin/index.php?lmsg=true');
+    header('location:../login.php');
     exit;
 }
 
@@ -135,7 +135,7 @@ require_once('../inc/config.php');
                                     </div>
 
                                     <?php $conn = new mysqli('localhost', 'root', 'root', 'demo') or die('Cannot connect to db');
-                                    $resul = $conn->query("select * from tbl_users where user_role_id like '%2%'");
+                                    $resul = $conn->query("SELECT * FROM tbl_users WHERE user_role_id = 2");
                                     echo '<label>Select Company</label>';
                                     echo '<div class="form-group">';
                                     echo '<select class="form-control" id="apply_cp" name="apply_cp">';

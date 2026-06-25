@@ -3,16 +3,14 @@
 #include("../inc/config.php");
 include("config.php");
 
-$id = $_POST['in_Id'];
 $user_role_id = $_POST['ad_UserRoleId'];
 $first_name = $_POST['ad_FirstName'];
 $last_name = $_POST['ad_LastName'];
 $email = $_POST['ad_Email'];
 $password = md5($_POST['ad_Password']);
 
-$sql = "INSERT INTO tbl_users (id,user_role_id,first_name,last_name,email,password) VALUES (:id,:user_role_id,:first_name,:last_name,:email,:password)";
+$sql = "INSERT INTO tbl_users (user_role_id,first_name,last_name,email,password) VALUES (:user_role_id,:first_name,:last_name,:email,:password)";
 $query = $dbConn->prepare($sql);
-$query->bindparam(':id', $id);
 $query->bindparam(':user_role_id', $user_role_id);
 $query->bindparam(':first_name', $first_name);
 $query->bindparam(':last_name', $last_name);

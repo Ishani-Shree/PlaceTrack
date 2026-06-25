@@ -10,8 +10,10 @@ if (isset($_POST['login'])) {
 
     $md5Password = md5($password);
 
-    $sql = "select * from tbl_users where email = '" . $email . "' and password = '" . $md5Password . "'";
-    $rs = mysqli_query($conn, $sql);
+    $stmt = mysqli_prepare($conn, "SELECT * FROM tbl_users WHERE email = ? AND password = ?");
+    mysqli_stmt_bind_param($stmt, 'ss', $email, $md5Password);
+    mysqli_stmt_execute($stmt);
+    $rs = mysqli_stmt_get_result($stmt);
     $getNumRows = mysqli_num_rows($rs);
     if ($getNumRows == 1) {
       $getUserRow = mysqli_fetch_assoc($rs);

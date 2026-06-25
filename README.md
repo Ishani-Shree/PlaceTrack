@@ -1,118 +1,188 @@
-# Placement-Management-System
+# PlaceTrack — Placement Management System
 
-# Objective
+A full-stack college placement management platform with four role-based portals (Admin, Student, Recruiter, Placement Officer), built with **React 18 + TypeScript** on the frontend and **PHP 8.2 + MySQL** on the backend.
 
-The objective of the project is to develop a website for placement and recruitment that satisfy the needs of both recruiters and students. Finding the right kind of job is the most difficult task for students and finding the right kind of students is the most difficult task for each companies. The main motive of the project is to solve this problem. This platform can be utilized for the placement officers in the college to manage the student data concerning the position. Student logging can upload their personal and educational data. The key highlight of this project is that it is one-time online registration enabled. Our project provides the facility of maintaining the details of interest of the students. It reduces the manual work and consumes less paperwork to reduce the time. This will help the companies to select the best students according to their choices. The major problems faced by the companies is to find the talented and passionated students but through this platform we can solve that problem. Also there will be an admin to verify the details of students and also companies, so it will enhance the trust of the platform.
+---
 
+## Screenshots
 
-Note it : This project is not fully completed  but you can use this project for your own purposes 
+### Landing Page
+![Landing Page](visuals/Landing-pg.png)
 
-Author : Yaseen Emv
+### Admin Dashboard
+![Admin Dashboard](visuals/admin-Dashboard.png)
 
-Project Name : Placement management system 
+### Student Dashboard
+![Student Dashboard](visuals/Stud_Dashboard.png)
 
-Modules : Admin, Company, College, Students
+### Placement Officer Dashboard
+![Placement Officer Dashboard](visuals/Placem-Officer-Dash.png)
 
-Demo And Installation https://www.youtube.com/watch?v=Eg-C6euCWPU
+### Recruiter Dashboard
+![Recruiter Dashboard](visuals/Recruiter_Dashboard.png)
 
-Contributors are welcome!
+### Job Portal
+![Job Portal](visuals/Job-Portal.png)
 
- ```
-Login information
-Admin login information:
+---
 
-Mail: yaseenemv@emv.com
-Password: yaseenemv@emv.com
+## Tech Stack
 
-Company  login information
+| Layer      | Technology                                      |
+|------------|-------------------------------------------------|
+| Frontend   | React 18, TypeScript, Vite, Tailwind CSS        |
+| Routing    | React Router v6                                 |
+| Charts     | Recharts                                        |
+| Icons      | Lucide React                                    |
+| Backend    | PHP 8.2, PDO                                    |
+| Database   | MySQL                                           |
+| Auth       | Session-based (PHP sessions)                    |
+| Dev Server | Vite (port 5173) proxying to PHP (port 8000)    |
 
-Mail: jojo@emv.com
-Password: jojo@emv.com
+---
 
-College login information
+## Features
 
-Mail: krishna@emv.com
-Password: krishna@emv.com
+### Student Portal
+- Dashboard with placement stats and recent activity
+- **Job Portal** — browse and apply to open positions
+- **Application Tracker** — timeline view of each application stage
+- **AI Resume Analysis** — ATS score, keyword gaps, and improvement suggestions
+- **Interview Prep** — company-specific question banks and tips
+- **Eligibility Checker** — check drive eligibility based on CGPA and backlogs
+- **My Offers** — view accepted/pending placement offers
+- **Profile** — manage personal and academic information
 
-Student login information
+### Recruiter Portal
+- Post and manage job openings
+- View and shortlist applicants
+- Extend placement offers
 
-Mail: albin@emv.com
-Password: albin@emv.com
- ```
+### Placement Officer Portal
+- Overview statistics and placement analytics
+- Manage students, companies, drives, and notices
+- Monitor applications and placement outcomes
 
-# Requirement
-Download any web server on your computer such as wamp, xampp ...etc
-import demo.sql file into your database (MySQL)
+### Admin Portal
+- Full CRUD for students, companies, jobs, applications, offers
+- Notice board management
+- Analytics dashboard with placement trends
+- Drive / event scheduling
 
-The MySQL password and username must be root
+---
 
+## Project Structure
 
- ```
-¦   index.php
-¦   login.php
-¦   README.md
-¦
-+---admin
-¦   ¦   config.php
-¦   ¦   index.php
-¦   ¦   user_add.php
-¦   ¦   user_delete.php
-¦   ¦   user_edit.php
-¦   ¦
-¦   +---layouts
-¦           config.php
-¦           logout.php
-¦
-+---assets
-¦   +---css
-¦   ¦   ¦   own.css
-¦   ¦   ¦   style.css
-¦   ¦   ¦
-¦   ¦   +---admin
-¦   ¦   ¦   +---assets
-¦   ¦   ¦       +---fonts
-¦   ¦   +---lib
-¦   +---fonts
-¦   +---images
-¦   +---js
-¦       +---lib
-+---collage
-¦   ¦   add_student.php
-¦   ¦   config.php
-¦   ¦   index.php
-¦   ¦   user_delete.php
-¦   ¦
-¦   +---layouts
-¦           config.php
-¦           header.php
-¦           logout.php
-¦           sidebar.php
-¦
-+---company
-¦       config.php
-¦       co_add.php
-¦       index.php
-¦
-+---inc
-¦       config pdo.php
-¦       config.php
-¦
-+---layouts
-¦       config.php
-¦       header.php
-¦       logout.php
-¦       sidebar.php
-¦
-+---student
-¦   ¦   config.php
-¦   ¦   index.php
-¦   ¦   student_bio.php
-¦   ¦
-¦   +---layouts
-¦           config.php
-¦           header.php
-¦           logout.php
-¦           sidebar.php
-¦
-+---uploads
- ```
+```
+placement-app/
+├── api/                    # PHP REST API
+│   ├── db.php              # PDO database connection
+│   ├── cors.php            # CORS headers
+│   ├── login.php           # Authentication
+│   ├── register.php        # Student registration
+│   ├── students.php        # Students CRUD
+│   ├── companies.php       # Companies CRUD
+│   ├── jobs.php            # Jobs / events CRUD
+│   ├── applications.php    # Applications CRUD
+│   ├── drives.php          # Placement drives
+│   ├── offers.php          # Placement offers
+│   ├── notices.php         # Notice board
+│   ├── analytics.php       # Stats & analytics
+│   ├── dashboard.php       # Dashboard summary
+│   ├── config.php          # API keys (not committed)
+│   └── seed_demo.php       # Demo data seeder
+├── frontend/               # React + TypeScript app
+│   ├── src/
+│   │   ├── pages/          # One file per route / page
+│   │   ├── components/     # Shared UI components
+│   │   ├── context/        # AuthContext
+│   │   ├── layouts/        # MainLayout (sidebar + topbar)
+│   │   └── services/
+│   │       └── api.ts      # Typed API client
+│   ├── vite.config.ts      # Vite + proxy config
+│   └── package.json
+├── visuals/                # Screenshots for this README
+├── uploads/                # Student CV uploads (git-ignored)
+├── start.bat               # One-click dev server launcher
+└── demo.sql                # Database schema + seed data
+```
+
+---
+
+## Setup & Installation
+
+### Prerequisites
+- PHP 8.1+ with PDO and MySQL extensions enabled
+- MySQL 5.7+ (or MariaDB 10.4+)
+- Node.js 18+
+
+### 1. Clone the repo
+```bash
+git clone https://github.com/your-username/placement-app.git
+cd placement-app
+```
+
+### 2. Create the database
+```sql
+CREATE DATABASE demo;
+```
+Then import the schema:
+```bash
+mysql -u root demo < demo.sql
+```
+
+### 3. Start the PHP API server
+```bash
+php -S localhost:8000
+```
+
+### 4. Start the frontend dev server
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open **http://localhost:5173** in your browser.
+
+> Alternatively, double-click `start.bat` to launch both servers at once.
+
+### 5. Seed demo data
+Visit `http://localhost:8000/api/seed_demo.php` once in your browser to populate realistic demo students, companies, jobs, and applications.
+
+---
+
+## Demo Accounts
+
+| Role               | Email                    | Password      |
+|--------------------|--------------------------|---------------|
+| Admin              | admin@test.com           | admin123      |
+| Placement Officer  | officer@test.com         | officer123    |
+| Recruiter          | recruiter@test.com       | recruiter123  |
+| Student            | student@test.com         | student123    |
+
+---
+
+## API Endpoints
+
+| Method          | Endpoint                  | Description              |
+|-----------------|---------------------------|--------------------------|
+| POST            | `/api/login.php`          | Authenticate user        |
+| POST            | `/api/register.php`       | Register new student     |
+| GET/POST/PUT/DELETE | `/api/students.php`   | Students CRUD            |
+| GET/POST/PUT/DELETE | `/api/companies.php`  | Companies CRUD           |
+| GET/POST/PUT/DELETE | `/api/jobs.php`       | Jobs / events CRUD       |
+| GET/POST/PUT    | `/api/applications.php`   | Applications             |
+| GET/POST/PUT/DELETE | `/api/drives.php`     | Placement drives         |
+| GET/POST/PUT    | `/api/offers.php`         | Placement offers         |
+| GET/POST/PUT/DELETE | `/api/notices.php`    | Notice board             |
+| GET             | `/api/analytics.php`      | Analytics summary        |
+| GET             | `/api/dashboard.php`      | Dashboard stats          |
+
+Pass `?id=X` on single-record GET / PUT / DELETE requests.  
+Pass `?student_id=X` on `/api/applications.php` and `/api/offers.php` to filter by student.
+
+---
+
+## License
+
+MIT — free to use, modify, and distribute.

@@ -182,9 +182,8 @@ require_once('../inc/config.php');
 
                                         echo "<td class='no-border'><span class='btn btn-primary'><a href=\"user_delete.php?id=$row[id]\" onClick=\"return confirm('Are you sure you want to delete?')\">Delete</a></span></td>";
                                         echo '</tr>';
-
-                                        $dbConn = null;
                                     }
+                                    $dbConn = null;
                                     ?>
 
                                 </tbody>

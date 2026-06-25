@@ -2,7 +2,7 @@
 session_start();
 
 if (!isset($_SESSION['id'], $_SESSION['user_role_id'])) {
-    header('location:admin/index.php?lmsg=true');
+    header('location:../login.php');
     exit;
 }
 

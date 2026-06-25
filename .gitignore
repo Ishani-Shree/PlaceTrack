@@ -1,0 +1,44 @@
+# ── Node / React / Vite ──────────────────────────────────────────────────────
+node_modules/
+dist/
+build/
+.vite/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# ── PHP / Composer ────────────────────────────────────────────────────────────
+vendor/
+api/config.php
+
+# ── Environment & secrets ─────────────────────────────────────────────────────
+.env
+.env.local
+.env.production
+*.env
+
+# ── Uploaded files ────────────────────────────────────────────────────────────
+uploads/
+
+# ── IDE ───────────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+*.iml
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+*.bak
+*.tmp
+.cache/

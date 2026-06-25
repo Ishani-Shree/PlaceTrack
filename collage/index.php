@@ -150,7 +150,7 @@ require_once('../inc/config.php');
                                     <?php
                                     include_once("config.php");
 
-                                    $result = $dbConn->query("select * from tbl_users where user_role_id like '%4%'");
+                                    $result = $dbConn->query("SELECT * FROM tbl_users WHERE user_role_id = 4");
 
 
                                     while ($row = $result->fetch(PDO::FETCH_ASSOC)) {
@@ -174,9 +174,8 @@ require_once('../inc/config.php');
 
                                         echo "<td class='no-border'><span class='btn btn-primary'><a href=\"user_delete.php?id=$row[id]\" onClick=\"return confirm('Are you sure you want to delete?')\">Delete</a></span></td>";
                                         echo '</tr>';
-
-                                        $dbConn = null;
                                     }
+                                    $dbConn = null;
                                     ?>
 
                                 </tbody>
